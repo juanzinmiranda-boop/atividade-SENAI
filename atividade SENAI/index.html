@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atividade SENAI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Atividade SENAI</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#abas">Abas</a></li>
+        <li><a href="#accordion">Accordion</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="pagina ativa">
+    <div class="conteudo-home">
+      <h2>Bem-vindo!</h2>
+      <p>Este é um site desenvolvido para demonstrar o uso de <b>menus</b>, <b>abas</b> e <b>accordion</b> de forma estilosa, moderna e funcional.</p>
+      <button class="botao">Explorar</button>
+    </div>
+  </section>
+
+  <section id="abas" class="pagina">
+    <h2>Abas Interativas</h2>
+    <div class="abas-container">
+      <div class="abas-botoes">
+        <button class="aba ativa" data-aba="conteudo1">Sobre</button>
+        <button class="aba" data-aba="conteudo2">Serviços</button>
+        <button class="aba" data-aba="conteudo3">Projetos</button>
+      </div>
+
+      <div class="abas-conteudo">
+        <div id="conteudo1" class="conteudo ativo">
+          <p>Este projeto foi criado como uma atividade prática do <b>SENAI</b>, com foco em design, usabilidade e interatividade.</p>
+        </div>
+        <div id="conteudo2" class="conteudo">
+          <p>Oferecemos desenvolvimento web moderno com animações, responsividade e muito estilo!</p>
+        </div>
+        <div id="conteudo3" class="conteudo">
+          <p>Confira nossos projetos com visual incrível, menus animados e layout profissional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="accordion" class="pagina">
+    <h2>Perguntas Frequentes</h2>
+    <div class="item">
+      <button class="titulo">O site é responsivo?</button>
+      <div class="conteudo">
+        <p>Sim, ele se adapta a qualquer tamanho de tela, seja celular, tablet ou computador!</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="titulo">Posso mudar as cores?</button>
+      <div class="conteudo">
+        <p>Claro! As cores podem ser personalizadas facilmente no arquivo CSS.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="titulo">Quem desenvolveu?</button>
+      <div class="conteudo">
+        <p>Este site foi criado como parte de uma <b>Atividade SENAI</b> para demonstração prática de HTML, CSS e JS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="pagina">
+    <h2>Entre em Contato</h2>
+    <form>
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu e-mail" required>
+      <textarea placeholder="Sua mensagem" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 - Atividade SENAI | Desenvolvido por Juan Miranda</p>
+  </footer>
+
+  <script>
+    // Menu de navegação
+    const links = document.querySelectorAll('nav a');
+    const paginas = document.querySelectorAll('.pagina');
+
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const alvo = link.getAttribute('href').replace('#', '');
+        paginas.forEach(p => p.classList.remove('ativa'));
+        document.getElementById(alvo).classList.add('ativa');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Abas
+    const botoes = document.querySelectorAll(".aba");
+    const conteudos = document.querySelectorAll(".conteudo");
+
+    botoes.forEach(botao => {
+      botao.addEventListener("click", () => {
+        botoes.forEach(b => b.classList.remove("ativa"));
+        conteudos.forEach(c => c.classList.remove("ativo"));
+        botao.classList.add("ativa");
+        document.getElementById(botao.dataset.aba).classList.add("ativo");
+      });
+    });
+
+    // Accordion
+    const titulos = document.querySelectorAll(".titulo");
+    titulos.forEach(titulo => {
+      titulo.addEventListener("click", () => {
+        titulo.classList.toggle("ativo");
+        const conteudo = titulo.nextElementSibling;
+        conteudo.style.maxHeight
+          ? (conteudo.style.maxHeight = null)
+          : (conteudo.style.maxHeight = conteudo.scrollHeight + "px");
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+

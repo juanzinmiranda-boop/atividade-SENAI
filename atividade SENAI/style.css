@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #7f1d1d, #ef4444);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  background: rgba(0, 0, 0, 0.3);
+  text-align: center;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #fff;
+  text-shadow: 2px 2px 10px #000;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+nav li {
+  margin: 10px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.1);
+  transition: all 0.3s;
+}
+
+nav a:hover {
+  background: #fff;
+  color: #b91c1c;
+  box-shadow: 0 0 15px #fff;
+}
+
+/* Páginas */
+.pagina {
+  display: none;
+  max-width: 900px;
+  margin: 50px auto;
+  background: rgba(0,0,0,0.3);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  animation: aparecer 0.5s ease-in-out;
+}
+
+.pagina.ativa {
+  display: block;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Home */
+.conteudo-home {
+  text-align: center;
+}
+
+.conteudo-home h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.conteudo-home p {
+  font-size: 1.2rem;
+  color: #ffe4e6;
+  margin-bottom: 20px;
+}
+
+.botao {
+  background: #fff;
+  color: #b91c1c;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 700;
+}
+
+.botao:hover {
+  background: #b91c1c;
+  color: #fff;
+  box-shadow: 0 0 20px #fff;
+  transform: scale(1.05);
+}
+
+/* Abas */
+.abas-botoes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.aba {
+  background: #dc2626;
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.aba:hover {
+  background: #ef4444;
+  transform: scale(1.05);
+}
+
+.aba.ativa {
+  background: #fff;
+  color: #b91c1c;
+  box-shadow: 0 0 15px #fff;
+}
+
+.conteudo {
+  display: none;
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.conteudo.ativo {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accordion */
+.item {
+  margin-bottom: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #fff;
+}
+
+.titulo {
+  width: 100%;
+  background: #b91c1c;
+  color: white;
+  border: none;
+  text-align: left;
+  padding: 15px 20px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.titulo:hover {
+  background: #dc2626;
+}
+
+.titulo::after {
+  content: "▼";
+  position: absolute;
+  right: 20px;
+}
+
+.titulo.ativo::after {
+  content: "▲";
+}
+
+.item .conteudo {
+  background: rgba(255,255,255,0.1);
+  padding: 0 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+/* Contato */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.9);
+  color: #b91c1c;
+}
+
+button {
+  background: #fff;
+  color: #b91c1c;
+  border: none;
+  padding: 12px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #b91c1c;
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #fff;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: rgba(0,0,0,0.5);
+  border-top: 2px solid #fff;
+  margin-top: 50px;
+  font-weight: bold;
+  color: #fff;
+}
